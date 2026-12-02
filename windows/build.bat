@@ -3,6 +3,7 @@ setlocal
 rem Builds build\Murmuration.scr (the screensaver and the app in one file) with MSVC.
 rem   build.bat        build it
 rem   build.bat dev    build it, then open the app loading ..\web live (edit, then press F5 or restart)
+rem   build.bat release  build it, then package ..\dist\Murmuration-<version>-windows.zip for a GitHub release
 rem Needs Visual Studio 2022 (or its Build Tools) with the C++ workload. Everything else
 rem (the WebView2 SDK) is fetched once into deps\ and checked against a pinned hash.
 
@@ -50,6 +51,29 @@ echo.
 echo Built build\Murmuration.scr  (right-click it and choose Install)
 echo   and build\Murmuration.exe  (the same program; opens the app)
 if /i "%~1"=="dev" start "" build\Murmuration.exe /a /dev "%~dp0..\web"
+if /i "%~1"=="release" call :release
+if errorlevel 1 goto failed
+exit /b 0
+
+rem The download for a GitHub release: the screensaver, install notes and the licenses it ships under
+:release
+set "VER="
+for /f "tokens=3" %%v in ('findstr /c:"MURMURATION_VERSION_STR" version.h') do set "VER=%%~v"
+if not defined VER (echo Could not read the version from version.h. & exit /b 1)
+set "NAME=Murmuration-%VER%-windows"
+if exist "..\dist\%NAME%" rmdir /s /q "..\dist\%NAME%"
+if exist "..\dist\%NAME%.zip" del "..\dist\%NAME%.zip"
+mkdir "..\dist\%NAME%"
+for %%f in (build\Murmuration.scr INSTALL.txt LICENSE-WebView2-SDK.txt ..\LICENSE ..\NOTICE) do copy /y "%%f" "..\dist\%NAME%\" >nul
+pushd ..\dist
+tar -a -cf "%NAME%.zip" "%NAME%"
+set "TARERR=%errorlevel%"
+rmdir /s /q "%NAME%"
+popd
+if not "%TARERR%"=="0" (echo Could not make the zip. & exit /b 1)
+echo.
+echo Packaged dist\%NAME%.zip
+certutil -hashfile "..\dist\%NAME%.zip" SHA256 | findstr /v ":"
 exit /b 0
 
 :webview2

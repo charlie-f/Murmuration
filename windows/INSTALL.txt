@@ -1,0 +1,33 @@
+Murmuration for Windows
+Public Bluesky posts, live, on a spinning globe.
+https://github.com/charlie-f/Murmuration
+
+Needs Windows 10 or 11. It uses the Microsoft Edge WebView2 Runtime, which comes with
+Windows 11 and up-to-date Windows 10; if it's missing, Murmuration offers to open the
+download page.
+
+INSTALL
+1. Unzip this folder anywhere you like to keep it (for example, your Documents folder).
+2. Right-click Murmuration.scr and choose Install. Screen Saver Settings opens with
+   Murmuration selected; click OK.
+
+   This build isn't code-signed yet, so Windows may say "Windows protected your PC".
+   If you downloaded it from the GitHub page above, click "More info", then "Run anyway".
+
+USING IT
+- While the screensaver runs, press E (or move the mouse and click Explore) to explore:
+  spin the globe, read posts, follow one language. Any other key closes the screensaver.
+- To open Murmuration in a window instead: in Screen Saver Settings, click Settings,
+  then "Open Murmuration".
+- Translating posts into your language is an optional extra (about 730 MB), installed
+  from the Translation button while exploring. It runs on your computer; post text never
+  leaves it.
+
+UNINSTALL
+1. Choose a different screensaver in Screen Saver Settings.
+2. Delete this folder.
+3. Delete the folder %LOCALAPPDATA%\Murmuration (paste that into File Explorer's address
+   bar) to remove its settings and the translation extra, if you installed it.
+
+Free and open source under the Apache License 2.0 (see LICENSE). Credits for the pieces it
+builds on are in NOTICE. Not affiliated with Bluesky Social PBC.
