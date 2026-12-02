@@ -2,8 +2,12 @@
 # Builds build/Murmuration.app and build/Murmuration.saver (universal: Apple silicon and Intel).
 #   ./build.sh        build both
 #   ./build.sh dev    build with the Web Inspector enabled, then open the app
+#   ./build.sh release  build, then package ../dist/Murmuration-<version>-mac.pkg for a GitHub release
 # Needs Xcode or the Command Line Tools. No other downloads.
 # Signs for this Mac only (ad hoc) unless MURMURATION_SIGN names a signing identity.
+# release needs a Developer ID: MURMURATION_SIGN ("Developer ID Application: ..."),
+# MURMURATION_INSTALLER_SIGN ("Developer ID Installer: ...") and a notarytool keychain profile
+# (MURMURATION_NOTARY, default "notary", made once with `xcrun notarytool store-credentials`).
 set -eu
 cd "$(dirname "$0")"
 
@@ -11,6 +15,10 @@ WEB=../web
 VERSION=$(sed -n 's/^ *version: "\(.*\)",$/\1/p' "$WEB/app.js")  # APP.version, the one version number
 [ -n "$VERSION" ] || { echo "Couldn't read APP.version from web/app.js"; exit 1; }
 SIGN=${MURMURATION_SIGN:--}
+if [ "${1:-}" = release ]; then
+    [ "$SIGN" != - ] && [ -n "${MURMURATION_INSTALLER_SIGN:-}" ] ||
+        { echo "release needs MURMURATION_SIGN and MURMURATION_INSTALLER_SIGN (see the top of this file)"; exit 1; }
+fi
 FLAGS="-O -swift-version 5"
 [ "${1:-}" = dev ] && FLAGS="$FLAGS -D DEV"
 
@@ -44,10 +52,13 @@ compile $SAVER/Contents/MacOS/Murmuration -module-name MurmurationSaver -emit-ex
     Shared/WebHost.swift Saver/SaverView.swift
 
 rm -rf build/obj
-codesign --force --options runtime --timestamp=none -s "$SIGN" $SAVER
-codesign --force --options runtime --timestamp=none -s "$SIGN" $APP
+STAMP=--timestamp=none
+[ "$SIGN" = - ] || STAMP=--timestamp  # notarization needs a secure timestamp
+codesign --force --options runtime $STAMP -s "$SIGN" $SAVER
+codesign --force --options runtime $STAMP -s "$SIGN" $APP
 
 echo "Built $APP and $SAVER (version $VERSION)"
 echo "Double-click Murmuration.saver to install the screensaver; put Murmuration.app in Applications."
 [ "${1:-}" = dev ] && open $APP
+[ "${1:-}" = release ] && ./package.sh "$VERSION"
 exit 0
