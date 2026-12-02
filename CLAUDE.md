@@ -121,6 +121,10 @@ https://github.com/charlie-f/Murmuration (public). The owner is Charlie (GitHub 
 - Windows GitHub sign-in from a background shell can't show a window: use
   `git -c credential.guiPrompt=false -c credential.gitHubAuthModes=device push` in a terminal
   he can see.
+- Windows release download: `windows\build.bat release` builds and writes
+  `dist/Murmuration-<version>-windows.zip` (the .scr, windows/INSTALL.txt, LICENSE, NOTICE and the
+  WebView2 SDK license, which must ship with the binary). `dist/` is git-ignored; attach the zip
+  to a GitHub release instead of committing it. Builds are unsigned, so SmartScreen warns.
 - Testing the Windows app headlessly: set
   `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9333`, run
   `Murmuration.exe /a`, and drive it over the Chrome DevTools Protocol (Runtime.evaluate,
