@@ -6,7 +6,7 @@ Murmuration is a free, open-source screensaver that shows public [Bluesky](https
 
 It's inspired by the 2007 [Twingly Screensaver](https://Labnol.org/internet/blogging/blogging-screensaver-visualize-blog-stories-twingly-globe/2880/), which did the same for blogs.
 
-> **Status: early prototype.** The web version works in any modern browser, and the **Windows** and **macOS** screensavers build from source (see below). Ready-made downloads will be published on the [Releases page](https://github.com/charlie-f/Murmuration/releases).
+> **Status: early prototype.** The **macOS** screensaver and app have a ready-made, notarized download on the [Releases page](https://github.com/charlie-f/Murmuration/releases). The web version works in any modern browser, and the **Windows** screensaver builds from source for now (see below).
 
 ---
 
