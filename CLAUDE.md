@@ -125,6 +125,14 @@ https://github.com/charlie-f/Murmuration (public). The owner is Charlie (GitHub 
   `dist/Murmuration-<version>-windows.zip` (the .scr, windows/INSTALL.txt, LICENSE, NOTICE and the
   WebView2 SDK license, which must ship with the binary). `dist/` is git-ignored; attach the zip
   to a GitHub release instead of committing it. Builds are unsigned, so SmartScreen warns.
+- Mac release download: `mac/build.sh release` signs with Developer ID, then `mac/package.sh`
+  builds `dist/Murmuration-<version>-mac.pkg` (app → /Applications, saver → /Library/Screen
+  Savers, not relocatable, LICENSE shown), signs it with the Developer ID Installer identity,
+  notarizes with the `notary` notarytool keychain profile, staples it, and prints its SHA-256.
+  Needs `MURMURATION_SIGN="Developer ID Application: Charles Faulkner (FP95WKYC93)"` and
+  `MURMURATION_INSTALLER_SIGN="Developer ID Installer: Charles Faulkner (FP95WKYC93)"`.
+  Files written from a Claude session carry a `com.apple.provenance` tag that can't be
+  removed; pkgutil lists it as `._` entries, but they unpack back into tags, not loose files.
 - Testing the Windows app headlessly: set
   `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9333`, run
   `Murmuration.exe /a`, and drive it over the Chrome DevTools Protocol (Runtime.evaluate,
@@ -149,8 +157,9 @@ https://github.com/charlie-f/Murmuration (public). The owner is Charlie (GitHub 
 
 - An app icon for both platforms.
 - Signed downloads and a GitHub Releases page: Windows needs a bought code-signing
-  certificate; Mac needs a paid Apple Developer account for signing and notarization (he
-  currently has a free Personal Team).
+  certificate. Mac: he has a paid account (Developer ID Application cert on the Mac);
+  `mac/build.sh release` is ready once the Developer ID Installer cert and the `notary`
+  profile exist.
 - `windows/version.h` should read `APP.version` like `mac/build.sh` does.
 - Softer globe rim highlight: undecided.
 - Refresh the installed Windows screensaver to the current build (needs the PC and his go).

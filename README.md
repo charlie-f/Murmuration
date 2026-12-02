@@ -42,6 +42,15 @@ Murmuration keeps its files and settings in `%LOCALAPPDATA%\Murmuration`. Delete
 
 For development, `windows\build.bat dev` builds and opens the app reading `web\` live, with developer tools enabled.
 
+### macOS screensaver and app (download)
+
+Needs macOS 13 or later, on Apple silicon or Intel.
+
+1. Download `Murmuration-<version>-mac.pkg` from the [Releases page](https://github.com/charlie-f/Murmuration/releases) and double-click it. It's signed and notarized by Apple, so it opens without a warning.
+2. The installer puts **Murmuration.app** in Applications and the screensaver in `/Library/Screen Savers` (for every account on the Mac). Choose Murmuration in **System Settings → Screen Saver**.
+
+To uninstall, drag `Murmuration.app` from Applications and `Murmuration.saver` from `/Library/Screen Savers` to the Trash.
+
 ### macOS screensaver and app (build from source)
 
 Needs macOS 13 or later and Xcode (or just the Command Line Tools: `xcode-select --install`). Nothing else is downloaded.
@@ -54,7 +63,7 @@ macOS closes a screensaver as soon as you touch the mouse or keyboard, so on a M
 
 The translation extra lives in the app. The screensaver shows posts untranslated and keeps nothing on disk. To remove the app's saved settings and the translation extra, use **Uninstall** in its Translation panel, or delete the `com.github.charlie-f.Murmuration` folders in `~/Library/WebKit` and `~/Library/Caches`.
 
-The build is signed only for the Mac it was built on. Copied to another Mac, it will get a Gatekeeper warning until there's a release signed with a paid Apple developer identity (set `MURMURATION_SIGN` to a signing identity to use one).
+The build is signed only for the Mac it was built on, so copied to another Mac it gets a Gatekeeper warning. Set `MURMURATION_SIGN` to a signing identity to sign it with that instead. `mac/build.sh release` makes the signed, notarized installer for a GitHub release (see the top of `mac/build.sh` for what it needs).
 
 For development, `mac/build.sh dev` builds with the Web Inspector enabled and opens the app.
 
